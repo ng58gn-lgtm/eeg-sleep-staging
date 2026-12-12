@@ -19,6 +19,8 @@ print(raw.info)
 print(raw.ch_names)
 
 Path("docs").mkdir(exist_ok=True)
-fig = raw.plot(duration=30, start=3600, show=False)  # 30 seconds starting 1 hour in
+# Only the 2 EEG channels, 30 seconds of N2 sleep (stage 2 is scored from 30750 s)
+fig = raw.plot(picks=["EEG Fpz-Cz", "EEG Pz-Oz"], duration=30, start=30800,
+               scalings=dict(eeg=100e-6), show=False)  # 100 µV scale so traces fit
 fig.savefig("docs/raw_30s.png")
 print("Saved docs/raw_30s.png")
